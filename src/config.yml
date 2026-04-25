@@ -1,0 +1,12 @@
+messages:
+  # You whisper to <player>: <message>
+  youto: "You whisper to "
+
+  # <player> whispers to you: <message>
+  toyou: " whispers to you"
+
+  # Change the ": " here to whatever you like
+  pointer: ": "
+
+  # <player> is not online!
+  notonline: " is not online!"
