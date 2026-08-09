@@ -1,1 +1,1 @@
-Napravil sum go bez ai btw
+No ai btw
