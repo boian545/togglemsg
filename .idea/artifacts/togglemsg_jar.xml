@@ -1,9 +1,0 @@
-<component name="ArtifactManager">
-  <artifact type="jar" name="togglemsg:jar">
-    <output-path>$PROJECT_DIR$/../../togglemsg</output-path>
-    <root id="archive" name="togglemsg.jar">
-      <element id="module-output" name="togglemsg" />
-      <element id="file-copy" path="$PROJECT_DIR$/../../Dependencies/spigot-api-1.21.11.jar" />
-    </root>
-  </artifact>
-</component>
