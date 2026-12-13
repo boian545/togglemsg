@@ -1,0 +1,15 @@
+format:
+  #
+  # all is made to be exactly like vanilla
+  #
+  # private messaging
+  privatesent: "&7&oYou whisper to {receiver}: {message}"
+  privatereceived: "&7&o{sender} whispers to you: {message}"
+  toggledbutnotonline: "&c{receiver} is not online, toggling private messages off."
+  # commands
+  nonplayer: "&cOnly players can use this command."
+  notfound: "&cNo player was found"
+  toggledon: "&aNow whispering to {receiver}"
+  toggledoff: "No longer whispering to {receiver}"
+
+  consolepublicchat: "<&cCONSOLE&r> {message}"

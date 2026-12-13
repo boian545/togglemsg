@@ -1,0 +1,16 @@
+name: ToggleMSG
+version: '${version}'
+
+main: org.boian.toggleMSG.ToggleMSG
+api-version: '1.18'
+commands:
+  togglemsg:
+    description: Toggles private messaging between two player (no logging)
+    aliases: [msgtoggle, togglemessage, wtoggle, togglew, tgmsg]
+    usage: /<command> <player>
+    permission: togglemsg.togglemsg
+  publicchat:
+    description: Sends message in public chat regardless of toggled private messaging
+    aliases: [pc, pchat]
+    usage: /<command> <message>
+    permission: togglemsg.publicchat
