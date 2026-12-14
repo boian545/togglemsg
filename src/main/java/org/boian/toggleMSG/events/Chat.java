@@ -38,7 +38,6 @@ public class Chat implements Listener {
                 if (offlineTargetName == null) offlineTargetName = "That player";
                 String raw = plugin.colorizeplaceholderize(plugin.getMessages().getString("format.toggledbutnotonline", "&c{receiver} is not online, toggling private messages off."), sender.getName(), offlineTargetName, event.getMessage());
                 sender.sendMessage(raw);
-                plugin.activeToggles.remove(sender.getUniqueId());
             }
         }
     }

@@ -3,6 +3,8 @@ version: '${version}'
 
 main: org.boian.toggleMSG.ToggleMSG
 api-version: '1.18'
+softdepend: [PlaceholderAPI]
+
 commands:
   togglemsg:
     description: Toggles private messaging between two player (no logging)
@@ -14,3 +16,11 @@ commands:
     aliases: [pc, pchat]
     usage: /<command> <message>
     permission: togglemsg.publicchat
+
+permissions:
+  togglemsg.togglemsg:
+    description: Use /togglemsg
+    default: true
+  togglemsg.publicchat:
+    description: Use /publicchat
+    default: true
