@@ -7,6 +7,8 @@ import me.clip.placeholderapi.PlaceholderAPI;
 import org.boian.toggleMSG.commands.PublicChatCommand;
 import org.boian.toggleMSG.commands.ToggleMSGCommand;
 import org.boian.toggleMSG.events.Chat;
+import org.bstats.bukkit.Metrics;
+import org.bstats.charts.SingleLineChart;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.command.PluginCommand;
@@ -20,6 +22,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public final class ToggleMSG extends JavaPlugin {
     private File messagesFile;
@@ -28,7 +31,7 @@ public final class ToggleMSG extends JavaPlugin {
     public void loadMessages() {
         messagesFile = new File(getDataFolder(), "messages.yml");
         if (!messagesFile.exists()) {
-            saveResource("messages.yml", false); // Copies default from src/main/resources/
+            saveResource("messages.yml", false); // Copies default
         }
         messagesConfig = YamlConfiguration.loadConfiguration(messagesFile);
     }
@@ -40,6 +43,11 @@ public final class ToggleMSG extends JavaPlugin {
     public final Map<UUID, UUID> activeToggles = new ConcurrentHashMap<>();
     public final Set<UUID> publicChatOnce = ConcurrentHashMap.newKeySet();
     private File dataFile;
+
+    private final AtomicInteger convosInitiated = new AtomicInteger(0);
+    private final AtomicInteger convosQuit = new AtomicInteger(0);
+    private final AtomicInteger messagesSent = new AtomicInteger(0);
+    private final AtomicInteger publicMessagesSentInConvo = new AtomicInteger(0);
 
     public void loadToggles() {
         dataFile = new File(getDataFolder(), "toggles.json");
@@ -100,6 +108,13 @@ public final class ToggleMSG extends JavaPlugin {
         loadToggles();
         loadMessages();
         getServer().getPluginManager().registerEvents(new Chat(this), this);
+        int pluginId = 36066;
+        Metrics metrics = new Metrics(this, pluginId);
+
+        metrics.addCustomChart(new SingleLineChart("convos_initiated", () -> convosInitiated.getAndSet(0)));
+        metrics.addCustomChart(new SingleLineChart("convos_quit", () -> convosQuit.getAndSet(0)));
+        metrics.addCustomChart(new SingleLineChart("messages_sent", () -> messagesSent.getAndSet(0)));
+        metrics.addCustomChart(new SingleLineChart("public_messages_sent_in_convo", () -> publicMessagesSentInConvo.getAndSet(0)));
         System.out.println("[ToggleMSG] Plugin enabled!");
     }
 
@@ -107,5 +122,21 @@ public final class ToggleMSG extends JavaPlugin {
     public void onDisable() {
         saveToggles();
         System.out.println("[ToggleMSG] Plugin disabled!");
+    }
+
+    public void incrementConvosInitiated() {
+        convosInitiated.incrementAndGet();
+    }
+
+    public void incrementConvosQuit() {
+        convosQuit.incrementAndGet();
+    }
+
+    public void incrementMessagesSent() {
+        messagesSent.incrementAndGet();
+    }
+
+    public void incrementPublicMessagesSentInConvo() {
+        publicMessagesSentInConvo.incrementAndGet();
     }
 }

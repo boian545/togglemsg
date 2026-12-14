@@ -27,6 +27,11 @@ public class PublicChatCommand implements CommandExecutor {
         }
         plugin.publicChatOnce.add(player.getUniqueId());
         player.chat(message);
+
+        if (plugin.activeToggles.get(player.getUniqueId()) != null) {
+            plugin.incrementPublicMessagesSentInConvo();
+        }
+
         return true;
     }
 }

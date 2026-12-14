@@ -36,6 +36,7 @@ public class ToggleMSGCommand implements CommandExecutor {
                 player.sendMessage(plugin.colorizeplaceholderize(
                         plugin.getMessages().getString("format.toggledoff", "No longer whispering to {receiver}"),
                         player.getName(), targetName, null));
+                plugin.incrementConvosQuit();
                 return true;
             }
             return false;
@@ -53,6 +54,7 @@ public class ToggleMSGCommand implements CommandExecutor {
         player.sendMessage(plugin.colorizeplaceholderize(
                 plugin.getMessages().getString("format.toggledon", "&aNow whispering to {receiver}"),
                 player.getName(), receiver.getName(), null));
+        plugin.incrementConvosInitiated();
         return true;
     }
 

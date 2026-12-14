@@ -31,6 +31,7 @@ public class Chat implements Listener {
                 sender.sendMessage(raw);
                 raw = plugin.colorizeplaceholderize(plugin.getMessages().getString("format.privatereceived", "&7&o{sender} whispers to you: {message}"), sender.getName(), receiver.getName(), event.getMessage());
                 receiver.sendMessage(raw);
+                plugin.incrementMessagesSent();
             } else {
                 UUID targetUuid = plugin.activeToggles.remove(sender.getUniqueId());
                 String offlineTargetName = Bukkit.getOfflinePlayer(targetUuid).getName();
